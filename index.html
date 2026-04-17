@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombies and Cats</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Zombies and Cats</h1>
+
+    <p>Välkommen till Zombies and Cats! Rädda alla katter innan zombierna tar dig.</p>
+
+    <h2>Regler</h2>
+    <ul id="regler">
+        <li>Du börjar i mitten av en 5x5 karta.</li>
+        <li>Använd knapparna N, S, V, Ö för att röra dig.</li>
+        <li>Rädda alla 5 katter för att vinna.</li>
+        <li>Undvik zombierna — de rör sig mot dig varje steg.</li>
+        <li>Hamnar en zombie på samma ruta som dig är det Game Over!</li>
+    </ul>
+
+    <h2>Screenshot</h2>
+    <img src="images/zombiesandcats.png" width="200" alt="Zombies and cats">
+
+    <h2>Kattfakta</h2>
+    <p id="catfact">Hämtar kattfakta...</p>
+    <button onclick="getCatFact()">Hämta ny fakta</button>
+    <p id="catfact-info">(Faktan visas på engelska)</p>
+
+    <br>
+
+    <button onclick="location.href='game.html'">Starta spelet</button>
+
+    <script>
+        function getCatFact() {
+            fetch("https://catfact.ninja/fact")
+            .then(function(response) {
+                return response.json();
+            })
+            .then(function(data) {
+                document.getElementById("catfact").innerHTML = data.fact;
+            })
+            .catch(function(error) {
+                document.getElementById("catfact").innerHTML = "Kunde inte hämta fakta.";
+            });
+        }
+
+        getCatFact();
+    </script>
+
+</body>
+</html>

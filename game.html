@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombies and Cats</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="zombie-overlay">
+        <h2>AAAARGH!</h2>
+        <p>En zombie fick dig...</p>
+        <button onclick="stangOverlay()">Försök igen</button>
+    </div>
+
+    <h1>Zombies and Cats</h1>
+
+    <div id="game-container">
+        <div id="location-description"></div>
+        <div id="status"></div>
+
+        <div id="controls">
+            <button onclick="move('N')">⬆ N</button>
+            <button onclick="move('V')">⬅ V</button>
+            <button onclick="move('S')">⬇ S</button>
+            <button onclick="move('Ö')">➡ Ö</button>
+        </div>
+
+        <div id="message"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
